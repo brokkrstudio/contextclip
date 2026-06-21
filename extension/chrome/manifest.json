@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "ContextClip Bridge",
+  "version": "0.1.0",
+  "description": "Tags clipboard copies from password and other fields for the ContextClip desktop app. Sends only a hash + field type to 127.0.0.1.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ContextClip Bridge"
+  },
+  "icons": { "128": "icon128.png" }
+}

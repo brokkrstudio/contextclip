@@ -1,0 +1,60 @@
+[package]
+name = "contextclip"
+version = "0.1.0"
+description = "ContextClip — your clipboard, with context."
+authors = ["ContextClip"]
+edition = "2021"
+rust-version = "1.77"
+
+# The library is what Tauri links against; main.rs is a thin shim.
+[lib]
+name = "contextclip_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "protocol-asset"] }
+tauri-plugin-global-shortcut = "2"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Blocking HTTP client for the local Ollama API (http only — no TLS pulled in).
+ureq = { version = "2", default-features = false, features = ["json"] }
+
+rusqlite = { version = "0.32", features = ["bundled"] }
+uuid = { version = "1", features = ["v4"] }
+sha2 = "0.10"
+regex = "1"
+once_cell = "1"
+parking_lot = "0.12"
+
+# Optional, passphrase-based encryption of clip content (pure Rust — no OpenSSL).
+chacha20poly1305 = "0.10"
+argon2 = "0.5"
+rand = "0.8"
+base64 = "0.22"
+
+# Clipboard read/write and paste simulation.
+arboard = "3"
+enigo = "0.2"
+png = "0.17"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Threading",
+] }
+# Direct access to the Windows HTML clipboard format (CF_HTML) for web provenance.
+clipboard-win = "5"
+systemicons = "0.9.13"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

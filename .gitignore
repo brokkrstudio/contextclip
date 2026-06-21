@@ -1,0 +1,29 @@
+# Dependencies
+node_modules
+dist
+dist-ssr
+
+# Rust / Tauri
+src-tauri/target
+
+# Built release binaries (uploaded to GitHub Releases, not committed)
+/release/
+
+# Generated icons (regenerate with `npm run gen:icons`)
+# (kept out of source control; comment the next line if you prefer to commit them)
+# src-tauri/icons/*.png
+
+# Editor / OS
+.DS_Store
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env
+.env
+.env.*
